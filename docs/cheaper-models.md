@@ -7,9 +7,21 @@ Each agent drives a phone by looking at screenshots and deciding what to do next
 
 So a cheaper model is a trade: more phones or more runs for the same money, and fewer, less reliable findings per phone. Open the screenshots before you file anything.
 
-## 1. Claude Haiku: same setup, smaller bill
+## Defaults: Grok on xAI
 
-Run with `-f model=haiku`. Nothing else changes: same tools, same screenshots, same secrets (Claude subscription or API key).
+By default the workflow uses `model=grok-4.7` and `llm_base_url=https://api.x.ai`, with the key in the `LLM_API_KEY` secret (`./setup.sh` asks for it). Grok models that take images can see screenshots; check [xAI's model list](https://docs.x.ai) if you change the id.
+
+To use Claude instead, clear the base URL and set a Claude secret:
+
+```bash
+gh workflow run agent-testers.yml -f llm_base_url= -f model=sonnet
+```
+
+(with `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` already set).
+
+## 1. Claude Haiku: same Claude setup, smaller bill
+
+Run with `-f llm_base_url= -f model=haiku`. Same tools and screenshots; secrets are a Claude subscription or API key.
 
 At API list prices (November 2026), Claude Haiku costs $0.10 per million input tokens and $0.50 per million output tokens for requests up to 100K tokens, and $0.50 / $2.50 beyond, against $2 / $10 for Claude Sonnet, the default. An agent sends its history again with every action, so long sessions go past 100K tokens: expect 4 to 20 times less than Sonnet, depending on the length of the session. On a subscription, Haiku uses less of your plan's limits.
 
@@ -29,6 +41,7 @@ gh workflow run agent-testers.yml -f llm_base_url=https://openrouter.ai/api -f m
 
 | Provider | `llm_base_url` | Image input |
 |---|---|---|
+| xAI (Grok) | `https://api.x.ai` | Default. `grok-4.7` and other chat models that list image input |
 | OpenRouter | `https://openrouter.ai/api` | One key for hundreds of models (Gemini, Qwen, GLM, Kimi...): pick one that takes images |
 | DeepSeek | `https://api.deepseek.com/anthropic` | Depends on the model: some replace images with a text placeholder |
 | Moonshot (Kimi) | `https://api.moonshot.ai/anthropic` | Check the model you pick |

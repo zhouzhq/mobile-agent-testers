@@ -2,7 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File .\setup.ps1
 # 1. creates the key pair that encrypts results (private half stays on this PC)
 # 2. sets the ARTIFACT_PASSPHRASE secret
-# 3. asks for your Claude token (subscription) or API key and stores it as a secret
+# 3. asks for your xAI API key (Grok) and stores it as LLM_API_KEY
 # 4. commits and pushes the public key
 $ErrorActionPreference = "Continue"
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { Write-Host "Install the GitHub CLI: winget install --id GitHub.cli"; exit 1 }
@@ -37,23 +37,19 @@ if ($secrets -notcontains "ARTIFACT_PASSPHRASE") {
   gh secret set ARTIFACT_PASSPHRASE --body (($bytes | ForEach-Object { $_.ToString("x2") }) -join "")
   Write-Host "Secret ARTIFACT_PASSPHRASE set"
 }
-if (($secrets -notcontains "CLAUDE_CODE_OAUTH_TOKEN") -and ($secrets -notcontains "ANTHROPIC_API_KEY")) {
+if ($secrets -notcontains "LLM_API_KEY") {
   Write-Host ""
-  Write-Host "Claude access. Either:"
-  Write-Host "  1) a Claude Pro/Max subscription: run 'claude setup-token' in another terminal and paste the token"
-  Write-Host "  2) an Anthropic API key (pay per token)"
-  do { $choice = Read-Host "Choose 1 or 2" } while (($choice -ne "1") -and ($choice -ne "2"))
-  $name = if ($choice -eq "2") { "ANTHROPIC_API_KEY" } else { "CLAUDE_CODE_OAUTH_TOKEN" }
-  $prefix = if ($choice -eq "2") { "sk-ant-api" } else { "sk-ant-oat" }
+  Write-Host "xAI (Grok) API key from https://console.x.ai — stored as the LLM_API_KEY secret."
+  Write-Host "Workflow defaults: model=grok-4.7, llm_base_url=https://api.x.ai"
   do {
     $secure = Read-Host "Paste it (hidden)" -AsSecureString
     $plain = ([Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))).Trim()
     if (-not $plain) { Write-Host "Nothing pasted, try again." }
   } while (-not $plain)
-  if (-not $plain.StartsWith($prefix)) { Write-Host "Warning: it does not start with $prefix." }
-  gh secret set $name --body $plain
+  if (-not $plain.StartsWith("xai-")) { Write-Host "Warning: it does not start with xai-, like an xAI API key does." }
+  gh secret set LLM_API_KEY --body $plain
   Remove-Variable plain
-  Write-Host "Secret $name set"
+  Write-Host "Secret LLM_API_KEY set"
 }
 
 git add results_public.pem

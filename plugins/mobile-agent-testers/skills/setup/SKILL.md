@@ -21,8 +21,9 @@ Template and full docs: https://github.com/pierridotite/mobile-agent-testers
   Fine: open-source app, or testers inside the app's own repo. Grey zone:
   pulling a closed-source app into a public repo only to get free Macs. Say
   so, and offer the private-repo or self-hosted alternative.
-- A Claude Pro/Max subscription can be used up quickly: 20 agents at
-  once used a 5-hour window in about 15 minutes. Recommend batches of 6-10.
+- Default model is Grok via xAI (`LLM_API_KEY`). A Claude Pro/Max subscription
+  (if you clear `llm_base_url`) can be used up quickly: 20 agents at once used
+  a 5-hour window in about 15 minutes. Recommend batches of 6-10.
 - Logs of a public repo are public. The template encrypts build logs, apps,
   screenshots and reports. Never add a step that prints them.
 
@@ -37,7 +38,7 @@ cd <name> && ./setup.sh
 
 The user runs `setup.sh` in their own terminal, not through you. It creates
 the results key pair, configures the repo and pushes the public key. It asks
-the user directly, in that terminal, for the Claude sign-in it needs.
+the user directly, in that terminal, for the xAI API key it needs.
 
 Credentials rule: you never read, print, store or ask for any credential or
 private key. Never open files under `~/.mobile-agent-testers/`. If the user

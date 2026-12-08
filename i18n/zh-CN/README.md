@@ -32,14 +32,14 @@
 德语 iPad，从右到左的阿拉伯语……），像新用户一样使用你的应用（或者按你的要求测某个功能），并写出带截图的缺陷报告。
 支持 Flutter、React Native、Expo、原生 Kotlin 和 Swift、Kotlin Multiplatform、Capacitor 和 .NET MAUI。
 
-公开仓库使用 GitHub 的运行器是免费的。你只需要为模型付费，用你的 Claude 订阅或 API key：
+公开仓库使用 GitHub 的运行器是免费的。默认用 xAI（Grok）API key 为模型付费：
 在[这几次运行](../../docs/runs/)中，每台手机大约 0.15 到 0.55 美元。
 
 ## 快速开始
 
 ```bash
 gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
-cd my-testers && ./setup.sh           # 密钥对 + secrets + Claude 令牌（Windows：.\setup.ps1）
+cd my-testers && ./setup.sh           # 密钥对 + secrets + xAI API key（Windows：.\setup.ps1）
 gh workflow run agent-testers.yml     # 演示：2 个 Android + 2 个 iOS 测试员，约 20 分钟
 bash scripts/collect.sh <run id>      # 解密报告并归并重复项：runs/<id>/SUMMARY.md
 ```
@@ -85,7 +85,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 
 </details>
 
-**使用更便宜的模型**：Claude Haiku，或任何兼容 Anthropic 接口的 API（OpenRouter、DeepSeek、Kimi、GLM、MiniMax、通义千问）。发现的质量取决于模型读截图的能力和推理能力（[docs/cheaper-models.md](../../docs/cheaper-models.md)）。
+**默认模型是 Grok**（`grok-4.7`，经 xAI）。也可改用 Claude 或任何兼容 Anthropic 接口的 API（OpenRouter、DeepSeek、Kimi、GLM、MiniMax、通义千问）。发现的质量取决于模型读截图的能力和推理能力（[docs/cheaper-models.md](../../docs/cheaper-models.md)）。
 
 Maestro、Appium 运行你写好的测试。这些智能体寻找没人想到要测的东西：[对比](../../docs/compare.md)。
 

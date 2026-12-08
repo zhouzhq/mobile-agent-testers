@@ -51,9 +51,10 @@ shell-scripts:
 # as it does under the GitHub action (reactivecircus/android-emulator-runner), so
 # the emulator's lifecycle is the runner's here too.
 #
-# Project variables to set (Settings > CI/CD > Variables, masked): the model key
-# (LLM_API_KEY for llm_base_url, or CLAUDE_CODE_OAUTH_TOKEN for Claude) and
-# ARTIFACT_PASSPHRASE, then commit results_public.pem (./setup.sh creates it).
+# Project variables to set (Settings > CI/CD > Variables, masked): LLM_API_KEY
+# (xAI / Grok by default) and ARTIFACT_PASSPHRASE, then commit results_public.pem
+# (./setup.sh creates it). For Claude instead, clear LLM_BASE_URL and set
+# CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY.
 #
 # Run it from CI/CD > Pipelines (Run pipeline) or the play button; set PERSONA to
 # another persona of personas.json. Everything readable is encrypted before it is
@@ -70,7 +71,8 @@ android-testers:
     APP_ID: com.example.tinytodo
     PERSONA: anna
     BRIEF: AGENT_BRIEF.md
-    MODEL: sonnet
+    MODEL: grok-4.7
+    LLM_BASE_URL: https://api.x.ai
     BLOCK_HOSTS: app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com
   script:
     # Fail closed on the template's shipped key, not only on a missing file: PRIVACY.md

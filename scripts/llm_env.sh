@@ -1,8 +1,9 @@
 # shellcheck shell=bash
 # Sourced by scripts/*/run_agent.sh. When the llm_base_url input is set, Claude
-# Code talks to that Anthropic-compatible API (OpenRouter, DeepSeek, Kimi, GLM,
-# MiniMax, Qwen...) with the LLM_API_KEY secret instead of Claude, and MODEL is
-# the provider's model name. Nothing changes when LLM_BASE_URL is empty.
+# Code talks to that Anthropic-compatible API (xAI/Grok by default, or OpenRouter,
+# DeepSeek, Kimi, GLM, MiniMax, Qwen...) with the LLM_API_KEY secret instead of
+# Claude, and MODEL is the provider's model name. Nothing changes when
+# LLM_BASE_URL is empty.
 # Results depend on how well that model reads screenshots and reasons:
 # see docs/cheaper-models.md.
 # Spend less with any model (docs/cheaper-models.md, "Where the money goes"):

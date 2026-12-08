@@ -57,11 +57,11 @@ on:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
       model:
-        description: "Model: sonnet, opus, haiku (cheapest) or a full Claude id. With llm_base_url, the provider's model name"
-        default: sonnet
+        description: "Model: grok-4.7 by default (xAI). Or sonnet/opus/haiku with empty llm_base_url, or another provider's model name when llm_base_url is set"
+        default: grok-4.7
       llm_base_url:
-        description: "Optional: any Anthropic-compatible API instead of Claude (OpenRouter, DeepSeek, Kimi, GLM...), key in the LLM_API_KEY secret. Quality depends on how well the model reads screenshots and reasons: docs/cheaper-models.md"
-        default: ""
+        description: "Anthropic-compatible API base URL. Default is xAI (Grok); key in the LLM_API_KEY secret. Empty + Claude secrets uses Anthropic. Quality depends on how well the model reads screenshots and reasons: docs/cheaper-models.md"
+        default: "https://api.x.ai"
       block_hosts:
         description: Hosts the app must not reach during tests (analytics, ads), space-separated
         default: "app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com"

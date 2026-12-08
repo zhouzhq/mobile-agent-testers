@@ -33,13 +33,13 @@ point it at) and writes a bug report with screenshots. Flutter, React Native, Ex
 Multiplatform, Capacitor and .NET MAUI.
 
 GitHub's runners are free for public repos. You only pay for the model, with your
-Claude subscription or API key: about $0.15 to $0.55 per phone in [these runs](docs/runs/).
+xAI (Grok) API key by default: about $0.15 to $0.55 per phone in [these Claude runs](docs/runs/).
 
 ## Quick start
 
 ```bash
 gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
-cd my-testers && ./setup.sh           # key pair + secrets + Claude token (Windows: .\setup.ps1)
+cd my-testers && ./setup.sh           # key pair + secrets + xAI API key (Windows: .\setup.ps1)
 gh workflow run agent-testers.yml     # demo: 2 Android + 2 iOS testers, ~20 min
 bash scripts/collect.sh <run id>      # decrypts reports, writes runs/<id>/SUMMARY.md
 ```
@@ -80,7 +80,7 @@ Each persona explores your app like a new user and reports what gets in the way,
 
 </details>
 
-Any Anthropic-compatible model works, from Claude Haiku to OpenRouter, DeepSeek, Kimi, GLM, MiniMax or Qwen; findings are only as good as the model's reading of screenshots ([docs/cheaper-models.md](docs/cheaper-models.md)). Maestro or Appium run the tests you write; these agents look for what nobody thought to test ([how it compares](docs/compare.md)).
+Default model is Grok (`grok-4.7` via xAI). Any Anthropic-compatible API also works (Claude, OpenRouter, DeepSeek, Kimi, GLM, MiniMax, Qwen); findings are only as good as the model's reading of screenshots ([docs/cheaper-models.md](docs/cheaper-models.md)). Maestro or Appium run the tests you write; these agents look for what nobody thought to test ([how it compares](docs/compare.md)).
 
 ## See every screen on one map
 
